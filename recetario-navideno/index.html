@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recetario Navideño</title><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#17301f;font-family:system-ui,sans-serif;color:#fbf4e6}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#v{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#w{flex:none;transition:transform .5s}.pg{background:#fbf4e6;overflow:hidden}.pg img{width:100%;height:100%;display:block}
+nav,.c{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px;flex-wrap:wrap}
+button,select,a{font:inherit;font-size:15px;border:0;border-radius:999px;padding:9px 16px;background:#fbf4e6;color:#17301f;text-decoration:none;max-width:56vw}
+a{background:#d9a94e}[hidden]{display:none!important}#n{font-size:13px;width:44px;text-align:center}</style></head><body>
+<main id="v"><div id="w"><div id="bk"><div class="pg" data-density=hard><img src="img/p-01.jpg" alt="Portada"></div><div class="pg" ><img src="img/p-02.jpg" alt="Garrapiñadas"></div><div class="pg" ><img src="img/p-03.jpg" alt="Budín de pescado"></div><div class="pg" ><img src="img/p-04.jpg" alt="Budín navideño"></div><div class="pg" ><img src="img/p-05.jpg" alt="Pionono en bifera"></div><div class="pg" ><img src="img/p-06.jpg" alt="Torre de panqueques"></div><div class="pg" ><img src="img/p-07.jpg" alt="Vitel toné"></div><div class="pg" ><img src="img/p-08.jpg" alt="Pollo al caramelo"></div><div class="pg" ><img src="img/p-09.jpg" alt="Arrollado de atún"></div><div class="pg" ><img src="img/p-10.jpg" alt="Lomo con panceta y hongos"></div><div class="pg" ><img src="img/p-11.jpg" alt="Sándwich de carré toné"></div><div class="pg" ><img src="img/p-12.jpg" alt="Tomates rellenos"></div><div class="pg" ><img src="img/p-13.jpg" alt="Lengua a la vinagreta"></div><div class="pg" ><img src="img/p-14.jpg" alt="Timbal de papa y hongos"></div><div class="pg" ><img src="img/p-15.jpg" alt="Turrón de chocolate blanco"></div><div class="pg" ><img src="img/p-16.jpg" alt="Tarta de queso y arándanos"></div><div class="pg" ><img src="img/p-17.jpg" alt="Bonus: frasco de luces"></div><div class="pg" data-density=hard><img src="img/p-18.jpg" alt="¡Felices fiestas!"></div></div></div></main>
+<div class="c" id="c" hidden><a href="https://wa.me/5493416392127" target="_blank" rel="noopener">Reservá tu fecha por WhatsApp</a><a href="https://instagram.com/soy.silvina.con.i" target="_blank" rel="noopener">Instagram</a></div>
+<nav><button id="a" aria-label="Página anterior">‹</button><select id="s" aria-label="Índice"><option value="0">Portada</option><option value="1">Garrapiñadas</option><option value="2">Budín de pescado</option><option value="3">Budín navideño</option><option value="4">Pionono en bifera</option><option value="5">Torre de panqueques</option><option value="6">Vitel toné</option><option value="7">Pollo al caramelo</option><option value="8">Arrollado de atún</option><option value="9">Lomo con panceta y hongos</option><option value="10">Sándwich de carré toné</option><option value="11">Tomates rellenos</option><option value="12">Lengua a la vinagreta</option><option value="13">Timbal de papa y hongos</option><option value="14">Turrón de chocolate blanco</option><option value="15">Tarta de queso y arándanos</option><option value="16">Bonus: frasco de luces</option><option value="17">¡Felices fiestas!</option></select><span id="n"></span><button id="b" aria-label="Página siguiente">›</button></nav>
+<script src="flip.js"></script><script>
+const N=18,A=595/842;let f,land,i=0;
+function build(){
+ const W=v.clientWidth-16,H=v.clientHeight-16;land=W>H*1.1;
+ const ph=Math.floor(Math.min(H,W/(land?2*A:A))),pw=Math.floor(ph*A);
+ w.style.width=(land?2*pw:pw)+"px";w.style.height=ph+"px";
+ f=new St.PageFlip(bk,{width:pw,height:ph,size:"fixed",showCover:true,usePortrait:!land,maxShadowOpacity:.5,flippingTime:800,startPage:i,mobileScrollSupport:false});
+ f.loadFromHTML(document.querySelectorAll(".pg"));f.on("flip",e=>{i=e.data;up()});up();
+}
+function up(){s.value=i;n.textContent=(i+1)+"/"+N;c.hidden=i<N-2||(!land&&i<N-1);
+ w.style.transform=land&&i===0?"translateX(-25%)":land&&i===N-1?"translateX(25%)":"none"}
+const keep=[...document.querySelectorAll(".pg")];
+a.onclick=()=>f.flipPrev();b.onclick=()=>f.flipNext();s.onchange=()=>{f.turnToPage(+s.value);i=+s.value;up()};
+onkeydown=e=>{if(e.key==="ArrowRight")f.flipNext();if(e.key==="ArrowLeft")f.flipPrev()};
+let t,sz=innerWidth+"x"+innerHeight;onresize=()=>{clearTimeout(t);t=setTimeout(()=>{if(Math.abs(innerWidth-parseInt(sz))>40){location.hash=i;location.reload()}},300)};
+i=+location.hash.slice(1)||0;build();
+</script></body></html>
